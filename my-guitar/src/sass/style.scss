@@ -1,0 +1,236 @@
+@use "sass:math";
+
+// =================================================================
+//  Variables
+// =================================================================
+
+// --- Spacing ---
+$space-xs: 0.25rem; // 4px
+$space-s: 0.5rem; // 8px
+$space-m: 1rem; // 16px
+$space-l: 1.5rem; // 24px
+$space-xl: 2rem; // 32px
+$space-xxl: 2.5rem; // 40px
+$space-xxxl: 3rem; // 48px
+
+// --- Colors ---
+$color-text: #000;
+$color-base: #f7f4e5;
+$color-main: #640125;
+$color-accent: #ee7800;
+$color-bg: #ee7800;
+
+// --- Typography ---
+$font-size-base: 16;
+$font-family-noto: "A-OTF じゅん Pro", "Poppins", sans-serif;
+
+// --- Breakpoints ---
+$breakpoints: (
+    "tablet": 480px,
+    "desktop": 740px
+);
+
+
+// =================================================================
+//  Functions
+// =================================================================
+
+// pxをremに変換する
+// @param {number} $px-value - px値
+// @return {string} - rem値
+@function rem($px-value) {
+    @return #{math.div($px-value, $font-size-base)}rem;
+}
+
+// XDのトラッキング値をemに変換する
+// @param {number} $xd-value - XDのトラッキング値
+// @return {string} - em値
+@function ls($xd-value) {
+    @return #{math.div($xd-value, 1000)}em;
+}
+
+
+// =================================================================
+//  Mixins
+// =================================================================
+
+// メディアクエリ (モバイルファースト)
+// @param {string} $breakpoint - $breakpointsのキー
+@mixin mq($breakpoint: desktop) {
+    @media (width >=map-get($breakpoints, $breakpoint)) {
+        @content;
+    }
+}
+
+@mixin section-title {
+    margin: 0 0 rem(16);
+    color: $color-main;
+    font-size: clamp(rem(28), 4vw, rem(40));
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+@mixin inner($mw: 1200px, $w: 86%) {
+    max-width: $mw;
+    width: $w;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: $font-family-noto;
+    background-color: $color-base;
+}
+
+.header {
+    padding: rem(40);
+
+    &__inner {
+        @include inner();
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        & .nav {
+            display: none;
+
+            @include mq(desktop) {
+                display: block;
+            }
+        }
+
+    }
+}
+
+
+
+.mainvisual {
+    padding: rem(70) 0;
+    position: relative;
+    height: rem(500);
+    width: auto;
+    overflow: hidden;
+    background-color: $color-bg;
+
+    @include mq(desktop) {
+        height: rem(700);
+    }
+
+    &__inner {
+        @include inner();
+    }
+
+    &__typo {
+        position: absolute;
+        top: 12%;
+        left: 8%;
+        width: clamp(rem(230), 34vw, rem(390));
+        height: auto;
+        z-index: 3;
+        filter: drop-shadow(0 rem(5) rem(8) rgba(0, 0, 0, 0.3));
+    }
+
+    &__poster {
+        position: absolute;
+        top: 54%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(3deg);
+        width: clamp(rem(230), 30vw, rem(340));
+        height: auto;
+        z-index: 2;
+        box-shadow: 0 rem(16) rem(28) rgba(25, 0, 10, 0.3);
+        border: rem(5) solid #f7f0d9;
+        transition: transform 250ms ease;
+
+        &:hover {
+            transform: translate(-50%, -50%) rotate(0deg) scale(1.025);
+        }
+    }
+
+    &__guitar {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-13deg);
+        z-index: 1;
+        width: clamp(rem(360), 55vw, rem(650));
+        filter: drop-shadow(0 rem(16) rem(20) rgba(25, 0, 10, 0.28));
+    }
+}
+
+.intro {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: rem(60) rem(32);
+    text-align: center;
+
+    &__inner {
+        @include inner();
+
+    }
+
+
+    &__label {
+        margin: 0 0 rem(16);
+        color: $color-main;
+        font-size: rem(13);
+        font-weight: 700;
+        letter-spacing: ls(120);
+    }
+
+    h2 {
+        margin: 0 0 rem(20);
+        color: $color-text;
+        font-size: clamp(rem(28), 5vw, rem(44));
+        line-height: 1.4;
+    }
+
+    p:not(.intro__label) {
+        max-width: 600px;
+        margin: 0 auto;
+        color: #444;
+        font-size: rem(16);
+        line-height: 1.9;
+    }
+}
+
+//=========Types==================//
+.guitar-types {
+    padding: rem(60) rem(32);
+    background-color: $color-bg;
+
+    &__inner {
+        @include inner();
+    }
+
+    &__label {
+        margin: 0 0 rem(16);
+        color: $color-main;
+        font-size: rem(13);
+        font-weight: 700;
+        letter-spacing: ls(120);
+    }
+
+    h2 {
+        @include section-title();
+    }
+}
+
+
+
+//===============FOOTER==================//
+.footer {
+    background-color: $color-text;
+    padding: rem(40);
+    color: $color-base;
+
+    &__inner {
+        @include inner();
+
+    }
+}
