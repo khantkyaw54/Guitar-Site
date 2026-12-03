@@ -1,0 +1,11 @@
+@use "tokens" as *;
+
+.footer {
+    background-color: $color-main;
+    padding: rem(40);
+    color: $color-text;
+
+    &__inner {
+        @include inner();
+    }
+}

@@ -1,0 +1,15 @@
+@use "tokens" as *;
+
+html {
+    scroll-behavior: smooth;
+    
+}
+
+body {
+    font-family: $font-family-noto;
+    background-color: $color-base;
+    color: $color-text;
+    font-size: $space-m;
+    line-height: 1.2;
+    letter-spacing: .1em;
+}

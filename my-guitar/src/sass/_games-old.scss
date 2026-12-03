@@ -1,0 +1,214 @@
+// @use "tokens" as *;
+
+// .games {
+//     min-height: calc(100vh - rem(84));
+//     padding: clamp(rem(40), 8vw, rem(88)) 0;
+//     background: #eee9d9;
+
+//     &__intro,
+//     &__play {
+//         @include inner(1100px, 86%);
+//         min-height: rem(420);
+//         padding: clamp(rem(32), 6vw, rem(72));
+//         background: $color-main;
+//         color: $color-text;
+//     }
+
+//     &__label {
+//         margin: 0 0 rem(24);
+//         color: $color-base;
+//         font-size: rem(11);
+//         font-weight: 700;
+//         letter-spacing: 0.14em;
+//     }
+
+//     h1 {
+//         max-width: rem(720);
+//         margin: 0;
+//         color: $color-text;
+//         font-size: clamp(rem(38), 7vw, rem(76));
+//         line-height: 1.12;
+
+//         span {
+//             color: $color-base;
+//         }
+//     }
+
+//     &__description {
+//         max-width: rem(560);
+//         margin: rem(22) 0 0;
+//         color: rgba($color-text, 0.82);
+//         font-size: rem(14);
+//         line-height: 1.9;
+//     }
+
+//     &__start {
+//         margin-top: rem(28);
+//         padding: rem(14) rem(18);
+//         border: 1px solid $color-base;
+//         background: $color-base;
+//         color: $color-text;
+//         font: inherit;
+//         font-size: rem(13);
+//         font-weight: 700;
+//         cursor: pointer;
+
+//         span {
+//             margin-left: rem(20);
+//             color: $color-main;
+//         }
+
+//         &:hover {
+//             background: transparent;
+//             color: $color-base;
+//         }
+//     }
+
+//     &__hint {
+//         margin: rem(24) 0 0;
+//         color: $color-base;
+//         font-size: rem(11);
+//     }
+
+//     &__play {
+//         h1 {
+//             color: $color-base;
+//         }
+//     }
+
+//     &__shape {
+//         margin: rem(20) 0;
+//         color: $color-base;
+//         font-size: rem(13);
+
+//         strong {
+//             margin-left: rem(8);
+//             color: $color-text;
+//             letter-spacing: 0.1em;
+//         }
+//     }
+
+//     &__fretboard {
+//         max-width: rem(650);
+//         margin-top: rem(24);
+//         padding: rem(16);
+//         background: #555638;
+//     }
+
+//     &__fret-row {
+//         display: grid;
+//         grid-template-columns: rem(72) 1fr;
+//         align-items: center;
+//         gap: rem(12);
+//         padding: rem(8) 0;
+//         border-bottom: 1px solid rgba($color-base, 0.25);
+
+//         &:last-child {
+//             border-bottom: 0;
+//         }
+//     }
+
+//     &__string-info {
+//         display: flex;
+//         align-items: center;
+//         justify-content: space-between;
+//         color: $color-base;
+
+//         kbd {
+//             padding: rem(4) rem(7);
+//             background: $color-base;
+//             color: $color-text;
+//             font: inherit;
+//             font-size: rem(11);
+//         }
+//     }
+
+//     &__fret-options {
+//         display: grid;
+//         grid-template-columns: repeat(5, minmax(0, 1fr));
+//         gap: rem(6);
+//     }
+
+//     &__fret-option {
+//         min-height: rem(36);
+//         border: 1px solid rgba($color-base, 0.5);
+//         background: transparent;
+//         color: $color-base;
+//         font: inherit;
+//         cursor: pointer;
+
+//         &:hover,
+//         &.is-selected {
+//             background: $color-base;
+//             color: $color-text;
+//         }
+
+//         &:focus-visible {
+//             outline: 2px solid $color-accent;
+//             outline-offset: 2px;
+//         }
+//     }
+
+//     &__key-help,
+//     &__feedback {
+//         color: $color-base;
+//         font-size: rem(12);
+//         line-height: 1.7;
+//     }
+
+//     &__feedback {
+//         min-height: rem(24);
+//         font-weight: 700;
+//     }
+// }
+
+// @media (max-width: 520px) {
+//     .games {
+//         padding: rem(28) 0;
+
+//         &__intro,
+//         &__play {
+//             min-height: rem(400);
+//             padding: rem(30) rem(22);
+//         }
+
+//         h1 {
+//             font-size: clamp(rem(36), 10vw, rem(48));
+//         }
+
+//         &__description {
+//             font-size: rem(13);
+//         }
+
+//         &__fretboard {
+//             padding: rem(10);
+//         }
+
+//         &__fret-row {
+//             grid-template-columns: rem(58) 1fr;
+//             gap: rem(8);
+//         }
+
+//         &__fret-options {
+//             gap: rem(4);
+//         }
+
+//         &__fret-option {
+//             min-height: rem(34);
+//             padding: 0;
+//         }
+//     }
+// }
+
+// .games {
+//     &__actions {
+//         display: flex;
+//         flex-wrap: wrap;
+//         gap: rem(12);
+//         margin-top: rem(20);
+
+//         .games__start {
+//             margin-top: 0;
+//         }
+//     }
+// }

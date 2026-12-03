@@ -1,0 +1,116 @@
+@use "sass:math";
+
+// =================================================================
+//  Variables
+// =================================================================
+
+// --- Spacing ---
+$space-xs: 0.25rem; // 4px
+$space-s: 0.5rem; // 8px
+$space-m: 1rem; // 16px
+$space-l: 1.5rem; // 24px
+$space-xl: 2rem; // 32px
+$space-xxl: 2.5rem; // 40px
+$space-xxxl: 3rem; // 48px
+
+// --- Colors ---
+$color-text: #000;
+$color-base: #fff;
+$color-main: #99993C;
+$color-accent: #ee7800;
+$color-bg: #D1AB77;
+
+// --- Typography ---
+$font-size-base: 16;
+$font-family-noto: "A-OTF じゅん Pro", "Poppins", sans-serif;
+
+// --- Breakpoints ---
+$breakpoints: (
+    "tablet": 480px,
+    "desktop": 740px
+);
+
+
+// =================================================================
+//  Functions
+// =================================================================
+
+// pxをremに変換する
+// @param {number} $px-value - px値
+// @return {string} - rem値
+@function rem($px-value) {
+    @return #{math.div($px-value, $font-size-base)}rem;
+}
+
+// XDのトラッキング値をemに変換する
+// @param {number} $xd-value - XDのトラッキング値
+// @return {string} - em値
+@function ls($xd-value) {
+    @return #{math.div($xd-value, 1000)}em;
+}
+
+
+// =================================================================
+//  Mixins
+// =================================================================
+
+// メディアクエリ (モバイルファースト)
+// @param {string} $breakpoint - $breakpointsのキー
+@mixin mq($breakpoint: desktop) {
+    @media (width >=map-get($breakpoints, $breakpoint)) {
+        @content;
+    }
+}
+
+@mixin decorated-title {
+    display: grid;
+    grid-template-columns: clamp(20px, 3vw, 32px) minmax(0, 1fr) clamp(20px, 3vw, 32px);
+    align-items: center;
+    gap: clamp(8px, 2vw, 16px);
+    max-width: 900px;
+    margin: 0 auto;
+    color: $color-main;
+    font-size: clamp(rem(24), 4vw, rem(40));
+    font-weight: bold;
+    line-height: 1.5;
+    text-align: center;
+
+    &::before,
+    &::after {
+        content: "";
+        width: 100%;
+        aspect-ratio: 1;
+    }
+
+    &::before {
+        transform: scaleX(-1);
+    }
+}
+
+@mixin inner($mw: 1200px, $w: 86%) {
+    max-width: $mw;
+    width: $w;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@mixin label {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: rem(12);
+    margin: 0 0 rem(24);
+    color: $color-text;
+    font-size: rem(12);
+    font-weight: bold;
+    letter-spacing: ls(100);
+
+    &::before,
+    &::after {
+        content: "";
+        width: rem(24);
+        height: 1px;
+        background: $color-main;
+    }
+}

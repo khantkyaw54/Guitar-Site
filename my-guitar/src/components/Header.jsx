@@ -9,6 +9,7 @@ const links = [
     { label: "ギターの種類", href: "types" },
     { label: "歴史", href: "history" },
     { label: "ギタリスト", href: "guitarists" },
+    { label: "ゲーム", href: "games" }
 ];
 
 export default function Header({ onNavigate }) {

@@ -1,0 +1,288 @@
+@use "tokens" as *;
+
+.mainvisual {
+    padding: rem(180) 0;
+    position: relative;
+    height: rem(700);
+    width: auto;
+    overflow: hidden;
+    background-color: $color-main;
+
+    @include mq(desktop) {
+        height: rem(700);
+    }
+
+    &__inner {
+        @include inner();
+    }
+
+    &__typo {
+        position: absolute;
+        top: 12%;
+        left: 8%;
+        width: clamp(rem(230), 34vw, rem(390));
+        height: auto;
+        z-index: 3;
+        filter: drop-shadow(0 rem(5) rem(8) rgba(0, 0, 0, 0.3));
+    }
+
+    &__poster {
+        position: absolute;
+        top: 54%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(3deg);
+        width: clamp(rem(230), 30vw, rem(340));
+        height: auto;
+        z-index: 2;
+        box-shadow: 0 rem(16) rem(28) rgba(25, 0, 10, 0.3);
+        border: rem(5) solid #f7f0d9;
+        transition: transform 250ms ease;
+
+        &:hover {
+            transform: translate(-50%, -50%) rotate(0deg) scale(1.025);
+        }
+    }
+
+    &__guitar {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-13deg);
+        z-index: 1;
+        width: clamp(rem(360), 55vw, rem(650));
+        filter: drop-shadow(0 rem(16) rem(20) rgba(25, 0, 10, 0.28));
+    }
+}
+
+
+
+.intro {
+    padding: rem(120) 0;
+    background: $color-base;
+
+    &__inner {
+        @include inner();
+        text-align: center;
+    }
+
+    &__label {
+        @include label();
+    }
+
+    &__title {
+        @include decorated-title();
+        --title-icon: url("/images/guitar.png");
+    }
+
+    &__text {
+        max-width: 600px;
+        margin: rem(24) auto 0;
+        font-size: rem(16);
+        line-height: 1.9;
+    }
+}
+
+.guitar-types {
+    padding: clamp(rem(64), 8vw, rem(112)) 0;
+    background: #eee9d9;
+
+    &__inner {
+        @include inner(1080px, 86%);
+    }
+
+    &__label {
+        @include label();
+    }
+
+    &__title {
+        @include decorated-title();
+    }
+
+    &__text {
+        max-width: rem(580);
+        margin: rem(14) 0 rem(38);
+        color: #66665c;
+        line-height: 1.9;
+    }
+
+    &__list {
+        border-top: 1px solid rgba(38, 39, 31, 0.25);
+    }
+
+    &__item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: rem(24);
+        padding: rem(24) rem(4);
+        border-bottom: 1px solid rgba(38, 39, 31, 0.25);
+        transition: padding 220ms ease, color 220ms ease;
+
+        &:hover {
+            padding-right: rem(12);
+            padding-left: rem(12);
+        }
+
+        h3 {
+            margin: 0 0 rem(5);
+            color: #26271f;
+            font-size: clamp(rem(19), 2.3vw, rem(25));
+            font-weight: 600;
+        }
+
+        p {
+            margin: 0;
+            color: #66665c;
+            font-size: rem(14);
+            line-height: 1.8;
+        }
+    }
+}
+
+.history-preview {
+    padding: clamp(rem(64), 8vw, rem(112)) 0;
+    background: #d9d1b8;
+
+    &__inner {
+        @include inner(1080px, 86%);
+    }
+
+    &__title {
+        @include decorated-title();
+    }
+
+    &__label {
+        @include label();
+    }
+
+    &__text {
+        max-width: rem(580);
+        margin: rem(14) 0 rem(46);
+        color: #5e5c50;
+        line-height: 1.9;
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid rgba(38, 39, 31, 0.35);
+        list-style: none;
+
+        li {
+            padding: rem(20) rem(22) 0 0;
+        }
+
+        p {
+            margin: rem(10) 0 0;
+            color: #5e5c50;
+            font-size: rem(14);
+            line-height: 1.85;
+        }
+    }
+
+    &__date {
+        color: #35372b;
+        font-size: rem(20);
+        font-weight: 600;
+    }
+}
+
+.guitarists-preview {
+    padding: clamp(rem(64), 8vw, rem(112)) 0;
+    background: $color-base;
+
+    &__inner {
+        @include inner(1080px, 86%);
+    }
+
+    &__title {
+        @include decorated-title();
+
+    }
+
+    &__label {
+        @include label();
+    }
+
+    &__text {
+        max-width: rem(580);
+        margin: rem(14) 0 rem(38);
+        color: #66665c;
+        line-height: 1.9;
+    }
+
+    &__cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        border-top: 1px solid rgba(38, 39, 31, 0.25);
+
+        article {
+            display: grid;
+            grid-template-columns: minmax(8rem, 0.7fr) 1.1fr 1.2fr;
+            align-items: baseline;
+            gap: rem(20);
+            padding: rem(23) rem(4);
+            border-bottom: 1px solid rgba(38, 39, 31, 0.25);
+            transition: padding 220ms ease;
+
+            &:hover {
+                padding-right: rem(12);
+                padding-left: rem(12);
+            }
+
+            h3 {
+                margin: 0;
+                font-size: clamp(rem(17), 2vw, rem(21));
+                font-weight: 600;
+                line-height: 1.5;
+                padding: rem(8) 0;
+            }
+
+            p {
+                margin: 0;
+
+
+            }
+        }
+    }
+
+    &__number {
+        color: $color-main;
+        font-size: rem(11);
+        font-weight: 700;
+        letter-spacing: 0.12em;
+    }
+}
+
+//----------scroll-animation---------------//
+.guitar-types,
+.history-preview,
+.guitarists-preview {
+    scroll-margin-top: rem(80);
+}
+
+@media (max-width: 700px) {
+    .history-preview__list {
+        grid-template-columns: 1fr;
+        gap: rem(24);
+    }
+
+    .history-preview__list li {
+        padding-right: 0;
+    }
+
+    .guitarists-preview__cards article {
+        grid-template-columns: 1fr;
+        gap: rem(8);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .guitar-types__item,
+    .guitarists-preview__cards article {
+        transition: none;
+    }
+}
